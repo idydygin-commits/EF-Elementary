@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Говори по-английски</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:var(--tg-theme-secondary-bg-color,#eef1f7);--card:var(--tg-theme-bg-color,#fff);--text:var(--tg-theme-text-color,#17203a);--hint:var(--tg-theme-hint-color,#707a92);--btn:var(--tg-theme-button-color,#3552e0);--btnt:var(--tg-theme-button-text-color,#fff);--ok:#1f9d61;--bad:#d9475a;--mark:#ffd84d}
+@media(prefers-color-scheme:dark){:root{--bg:var(--tg-theme-secondary-bg-color,#10131c);--card:var(--tg-theme-bg-color,#1b2030);--text:var(--tg-theme-text-color,#eef1fa);--hint:var(--tg-theme-hint-color,#939cb5)}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.45 Onest,system-ui,sans-serif;max-width:480px;margin:auto;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+h1{font-size:18px;margin-bottom:10px}
+select,button{font:inherit;border:0;border-radius:14px;color:var(--text);background:var(--card)}
+select{width:100%;padding:12px}
+button{min-height:50px;padding:10px 14px;font-weight:600;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--btn)}
+.bar{height:8px;background:var(--card);border-radius:8px;margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+small,.hint{color:var(--hint)}
+#card{background:var(--card);border-radius:24px;padding:22px 16px;margin:12px 0;text-align:center}
+.in{animation:in .3s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(40px)}}
+#word{font-size:clamp(40px,13vw,60px);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+#stress{margin:6px 0 12px}
+mark{background:var(--mark);color:#17203a;border-radius:4px;padding:0 3px;font-weight:800}
+#phrase{font-size:21px;font-weight:600;margin:20px 0 10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row button,#show{background:var(--bg)}
+#show{width:100%;margin-top:14px}
+#tr{margin-top:14px}
+#tr b{display:block;font-size:24px}
+[hidden]{display:none!important}
+#mic{width:100%;min-height:62px;background:var(--btn);color:var(--btnt);font-size:18px}
+#mic.rec{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #d9475a99}100%{box-shadow:0 0 0 16px #d9475a00}}
+#result{min-height:24px;text-align:center;margin:10px 0}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad)}
+#hard{border:2px solid var(--bad)}
+#know{background:var(--ok);color:#fff}
+#done{text-align:center}
+#done button{width:100%;margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#card{padding:14px 16px 16px;box-shadow:0 6px 24px #0000000f}
+#voice{display:block;text-align:right;font-size:13px}
+#word{margin:4px 0 10px}
+#stress{display:inline-block;background:var(--bg);border-radius:12px;padding:6px 14px;font-size:22px;font-weight:600}
+#tip{font-size:14px;margin:8px auto 0;max-width:30ch}
+.play{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.play button{background:var(--bg);border-radius:99px;min-width:56px}
+.play button:first-child{min-width:150px;background:var(--btn);color:var(--btnt)}
+#show{background:none;border:2px dashed var(--hint);margin-top:16px}
+#translation{display:block;font-size:28px;margin-top:16px}
+.example{background:var(--bg);border-radius:18px;padding:14px;margin-top:16px}
+.example #phrase{margin:0}
+.example #phraseRu{margin-top:4px}
+.example .play button:not(:first-child),.example .play button:first-child{background:var(--card);color:var(--text)}
+#phrase em{font-style:normal;background:linear-gradient(transparent 62%,#ffd84d99 0)}
+#mic{background:var(--card);color:var(--text);border:2px solid var(--btn)}
+#mic.rec{color:#fff;border-color:var(--bad)}
+.rate{position:sticky;bottom:0;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.play{display:grid;grid-template-columns:1fr 1fr}
+.play button:first-child{min-width:0}
+/* компактная карточка */
+body{padding-top:8px}
+h1{font-size:15px;margin-bottom:6px}
+select{padding:8px 12px}
+.bar{margin:8px 0 2px;height:6px}
+#card{margin:8px 0;padding:8px 12px 12px}
+#word{font-size:clamp(34px,11vw,48px);margin:0 0 4px}
+#stress{font-size:19px;padding:3px 12px}
+#tip{font-size:13px;margin-top:4px;line-height:1.3;max-width:38ch}
+.play{margin-top:8px}
+.play button,#show{min-height:44px;padding:6px 10px}
+#show{margin-top:8px}
+#translation{font-size:22px;margin-top:8px}
+.example{margin-top:8px;padding:10px}
+#phrase{font-size:19px}
+#mic{min-height:50px}
+#result{margin:4px 0;min-height:0}
+.rate{position:static;padding:4px 0}
+#stress,.ipa{font-family:system-ui,"Noto Sans",sans-serif}
+#speech{margin-top:8px;font-size:14px}
+#speech summary{cursor:pointer;color:var(--hint);padding:6px}
+.ipa{font-size:18px;margin:4px 0}
+</style>
+</head>
+<body>
+<h1 id="hello">Привет!</h1>
+<select id="module" aria-label="Урок"></select>
+<div class="bar"><i id="fill"></i></div>
+<small id="stats">Загружаю слова…</small>
+
+<main id="study" hidden>
+  <section id="card">
+    <small id="voice"></small>
+    <div id="word" lang="en"></div>
+    <p><span id="stress"></span></p>
+    <p id="tip" class="hint"></p>
+    <div class="play"><button data-say="word" data-rate="1">🔊 Обычно</button><button data-say="word" data-rate="0.65" >🔊 Медленно</button></div>
+    <button id="show">Показать перевод</button>
+    <b id="translation" class="tr" hidden></b>
+    <div class="example">
+      <p id="phrase" lang="en"></p>
+      <p id="phraseRu" class="hint tr" hidden></p>
+      <details id="speech"><summary>Как это звучит в беглой речи</summary><p id="pipa" class="ipa"></p><p id="ptip"></p></details>
+      <div class="play"><button data-say="phrase_en" data-rate="1">🔊 Обычно</button><button data-say="phrase_en" data-rate="0.65" >🔊 Медленно</button></div>
+    </div>
+  </section>
+  <button id="mic">🎤 Произнести вслух</button>
+  <div id="result" aria-live="polite"></div>
+  <button id="browser" hidden style="width:100%;margin-bottom:10px">Открыть в браузере</button>
+  <div class="row rate"><button id="hard">Сложно / Повторить</button><button id="know">Знаю уверенно</button></div>
+</main>
+
+<section id="done" hidden>
+  <p>🎉 На сегодня в этом уроке всё повторено.</p>
+  <button id="again">Пройти урок ещё раз</button>
+</section>
+
+<script>
+// Ссылка на CSV. По умолчанию это файл words.csv рядом с index.html.
+// Для Google Таблицы: Файл → Поделиться → Опубликовать в интернете → CSV, и вставьте ссылку сюда.
+const CSV_URL = "words.csv";
+
+// Запасные слова, если CSV_URL пустой или не загрузился
+const TEST_WORDS = [
+ [1,"hello","hel-LOU","привет","Hello! How are you?","Привет! Как дела?"],
+ [2,"name","нэйм","имя","My name is Alex.","Меня зовут Алекс."],
+ [3,"nice","найс","приятный","Nice to meet you!","Приятно познакомиться!"],
+ [4,"please","плииз","пожалуйста","One coffee, please.","Один кофе, пожалуйста."],
+ [5,"thank you","СЭНК ю","спасибо","Thank you so much!","Большое спасибо!"]
+].map(([id,word,stress_hint,translation,phrase_en,phrase_ru])=>({id:String(id),word,stress_hint,translation,phrase_en,phrase_ru,module:"Тестовый урок"}));
+
+const $ = id => document.getElementById(id);
+const tg = window.Telegram?.WebApp;
+const inTelegram = !!tg?.initData;
+const DAY = 864e5, KEY = "english-progress-v1";
+let words = [], queue = [], current, rec = null, progress = {}, note = "";
+try { progress = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+
+function theme() {
+  const root = document.documentElement.style;
+  for (const [k,v] of Object.entries(tg.themeParams || {}))
+    root.setProperty("--tg-theme-" + k.replace(/_/g,"-"), v);
+}
+if (inTelegram) {
+  tg.ready(); tg.expand(); theme(); tg.onEvent("themeChanged", theme);
+  const name = tg.initDataUnsafe?.user?.first_name;
+  if (name) $("hello").textContent = `Привет, ${name}!`;
+}
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", quoted = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i+1] === '"') { cell += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if (c !== "\r") cell += c;
+  }
+  row.push(cell); rows.push(row);
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  return rows.map(r => Object.fromEntries(head.map((h,i) => [h, (r[i] || "").trim()])))
+             .filter(w => w.id && w.word);
+}
+
+async function load() {
+  try {
+    if (!CSV_URL) throw 0;
+    const res = await fetch(CSV_URL);
+    if (!res.ok) throw 0;
+    words = parseCSV(await res.text());
+    if (!words.length) throw 0;
+  } catch {
+    words = TEST_WORDS;
+    if (CSV_URL) note = " · таблица не загрузилась, это тестовые слова";
+  }
+  [...new Set(words.map(w => w.module))].forEach(m => $("module").add(new Option(m, m)));
+  start();
+}
+
+const lesson = () => words.filter(w => w.module === $("module").value);
+
+// Порядок: сложные, затем те, что пора повторить, затем новые
+function start(all) {
+  const rank = w => { const p = progress[w.id]; return !p ? 2 : p.hard ? 0 : 1; };
+  queue = lesson().filter(w => all || !progress[w.id] || progress[w.id].due <= Date.now())
+                  .sort((a,b) => rank(a) - rank(b));
+  next();
+}
+
+function stats() {
+  const list = lesson();
+  const learned = list.filter(w => progress[w.id]?.box > 0).length;
+  const hard = list.filter(w => progress[w.id]?.hard).length;
+  const total = words.filter(w => progress[w.id]?.box > 0).length;
+  $("fill").style.width = (list.length ? learned / list.length * 100 : 0) + "%";
+  $("stats").textContent = `Урок: ${learned} из ${list.length} · повторить: ${hard} · всего выучено: ${total}${note}`;
+}
+
+function stopRec() { if (rec) { rec.onresult = rec.onerror = rec.onend = null; rec.abort(); rec = null; } $("mic").classList.remove("rec"); $("mic").textContent = "🎤 Произнести вслух"; }
+
+function next() {
+  stopRec(); silence(); stats();
+  current = queue[0];
+  $("study").hidden = !current; $("done").hidden = !!current;
+  if (!current) return;
+  $("word").textContent = current.word;
+  // Произношение крупно, совет из скобок отдельно; ударный слог подсвечен
+  const [, sound, tip = ""] = current.stress_hint.match(/^([^(]*?)\s*(?:\((.*)\))?$/s) || [, current.stress_hint];
+  const hint = $("stress"); hint.textContent = "";
+  sound.split(/(ˈ[^\sˌ\/]+|[А-ЯЁA-Z]{2,})/).forEach((part,i) => {
+    const el = i % 2 ? document.createElement("mark") : document.createTextNode("");
+    el.textContent = part; hint.append(el);
+  });
+  $("tip").textContent = tip;
+  $("voice").textContent = "";
+  // Изучаемое слово выделено внутри фразы
+  const phrase = $("phrase"); phrase.textContent = "";
+  const safe = current.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  current.phrase_en.split(new RegExp(`\\b(${safe})\\b`, "i")).forEach((part,i) => {
+    const el = i % 2 ? document.createElement("em") : document.createTextNode("");
+    el.textContent = part; phrase.append(el);
+  });
+  $("speech").open = false; $("speech").hidden = !current.phrase_ipa;
+  $("pipa").textContent = current.phrase_ipa || ""; $("ptip").textContent = current.phrase_tip || "";
+  $("translation").textContent = current.translation;
+  $("phraseRu").textContent = current.phrase_ru;
+  document.querySelectorAll(".tr").forEach(el => el.hidden = true); $("show").hidden = false;
+  $("result").textContent = ""; $("browser").hidden = true;
+  $("card").classList.remove("in"); void $("card").offsetWidth; $("card").classList.add("in");
+}
+
+function rate(known) {
+  const old = progress[current.id];
+  const box = known ? Math.min((old?.box || 0) + 1, 5) : 0;
+  progress[current.id] = { box, hard: !known, due: known ? Date.now() + [1,3,7,14,30][box-1] * DAY : Date.now() };
+  try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch {}
+  queue.shift();
+  if (!known) queue.splice(3, 0, current); // вернётся через несколько карточек
+  tg?.HapticFeedback?.impactOccurred("light");
+  next();
+}
+
+const player = new Audio();
+function silence() { player.pause(); window.speechSynthesis?.cancel(); }
+
+// Сначала записанный голос из папки audio, если файла нет, то голос телефона
+function say(field, speed) {
+  silence();
+  if (words === TEST_WORDS) return speak(current[field], speed);
+  player.src = `audio/${current.id}_${field === "word" ? "w" : "p"}.mp3?v=3`;
+  player.playbackRate = speed;
+  player.play().catch(e => { if (e.name !== "AbortError") speak(current[field], speed); });
+}
+
+function speak(text, speed) {
+  if (!window.speechSynthesis) return show("Здесь озвучка не поддерживается. Откройте приложение в Chrome или Safari.", "bad", true);
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB"; u.rate = speed;
+  const voice = speechSynthesis.getVoices().find(v => v.lang.replace("_","-") === "en-GB");
+  if (voice) u.voice = voice;
+  else if (speechSynthesis.getVoices().length) show("На устройстве не найден британский голос, поэтому акцент может быть другим.", "bad");
+  speechSynthesis.speak(u);
+}
+
+function show(message, cls, offerBrowser) {
+  $("result").textContent = message; $("result").className = cls || "";
+  $("browser").hidden = !(offerBrowser && inTelegram);
+}
+
+const clean = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g,"")
+  .replace(/\b1\b/g,"one").replace(/[^a-z0-9]+/g," ").trim();
+
+function listen() {
+  if (rec) { rec.stop(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return show("Здесь голосовой ввод не поддерживается. Попробуйте Chrome или Safari.", "bad", true);
+  silence();
+  rec = new SR(); rec.lang = "en-GB"; rec.maxAlternatives = 3;
+  let answered = false;
+  rec.onresult = e => {
+    answered = true;
+    const heard = [...e.results[0]].map(a => a.transcript);
+    const hit = heard.map(clean).find(h => h === clean(current.word) || h === clean(current.phrase_en));
+    if (hit) show(hit === clean(current.phrase_en) ? "✅ Отлично! Вся фраза распознана." : "✅ Здорово! Теперь попробуйте всю фразу.", "ok");
+    else show(`Микрофон услышал: «${heard[0]}». Послушайте медленно и повторите.`, "bad");
+  };
+  rec.onerror = e => {
+    answered = true;
+    if (e.error === "no-speech") show("Ничего не слышно. Нажмите и говорите чуть громче.", "bad");
+    else if (e.error === "not-allowed") show("Нет доступа к микрофону. Разрешите его в настройках.", "bad", true);
+    else show("Распознавание не сработало. Проверьте интернет или откройте в браузере.", "bad", true);
+  };
+  rec.onend = () => { if (!answered) show("Не расслышал. Попробуйте ещё раз.", "bad"); stopRec(); };
+  try {
+    rec.start();
+    $("mic").classList.add("rec"); $("mic").textContent = "Слушаю… нажмите, чтобы закончить"; show("");
+  } catch { stopRec(); show("Не удалось включить микрофон.", "bad", true); }
+}
+
+document.querySelectorAll("[data-say]").forEach(b =>
+  b.onclick = () => { stopRec(); say(b.dataset.say, +b.dataset.rate); });
+$("show").onclick = () => { document.querySelectorAll(".tr").forEach(el => el.hidden = false); $("show").hidden = true; };
+$("mic").onclick = listen;
+$("know").onclick = () => rate(true);
+$("hard").onclick = () => rate(false);
+$("module").onchange = () => start();
+$("again").onclick = () => start(true);
+$("browser").onclick = () => tg.openLink(location.href.split("#")[0]);
+window.speechSynthesis?.getVoices(); // заранее загружаем список голосов
+load();
+</script>
+</body>
+</html>

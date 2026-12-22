@@ -1,0 +1,46 @@
+id,word,stress_hint,translation,phrase_en,phrase_ru,module,phrase_ipa,phrase_tip
+1001,country,/ˈkʌntri/,страна,Which country are you from?,Из какой ты страны?,Unit 1: страны и язык класса,[wɪtʃ ˈkʌntri ə jʊ ˈfrɒm],are в вопросе слабое: [ə].
+1002,England,/ˈɪŋɡlənd/,Англия,She is from England.,Она из Англии.,Unit 1: страны и язык класса,[ʃiz frəm ˈɪŋɡlənd],"She is = She’s, from = [frəm]."
+1003,Spain,/speɪn/,Испания,I’m not from Spain.,Я не из Испании.,Unit 1: страны и язык класса,[aɪm ˌnɒt frəm ˈspeɪn],from слабое: [frəm].
+1004,Japan,/dʒəˈpæn/,Япония,He lives in Japan.,Он живёт в Японии.,Unit 1: страны и язык класса,[hi ˈlɪvz ɪn dʒəˈpæn],lives‿in слитно.
+1005,French,/frentʃ/,"французский, француз",Do you speak French?,Ты говоришь по-французски?,Unit 1: страны и язык класса,[dʒə spiːk ˈfrentʃ],Do you = [dʒə].
+1006,German,/ˈdʒɜːmən/,"немецкий, немец",My car is German.,Моя машина немецкая.,Unit 1: страны и язык класса,[maɪ ˈkɑːr ɪz ˈdʒɜːmən],Связующее [r]: car‿is.
+1007,Chinese,/ˌtʃaɪˈniːz/,"китайский, китаец",I like Chinese food.,Мне нравится китайская еда.,Unit 1: страны и язык класса,[aɪ ˈlaɪk ˌtʃaɪniːz ˈfuːd],Перед существительным ударение смещается вперёд.
+1008,week,/wiːk/,неделя,Have a nice week!,Хорошей недели!,Unit 1: страны и язык класса,[ˌhæv ə naɪs ˈwiːk],have‿a = [hævə].
+1009,Tuesday,/ˈtʃuːzdeɪ/,вторник,See you on Tuesday.,Увидимся во вторник.,Unit 1: страны и язык класса,[ˈsiː jʊ ɒn ˈtʃuːzdeɪ],you‿on: лёгкий [w].
+1010,thirteen,/ˌθɜːˈtiːn/,тринадцать,I’m thirteen.,Мне тринадцать.,Unit 1: страны и язык класса,[aɪm ˌθɜːˈtiːn],Сравните: thirty с ударением на первый слог.
+1011,thirty,/ˈθɜːti/,тридцать,It’s thirty euros.,Это тридцать евро.,Unit 1: страны и язык класса,[ɪts ˈθɜːti ˈjʊərəʊz],Ударение на первый слог.
+1012,page,/peɪdʒ/,страница,What page is it?,Какая это страница?,Unit 1: страны и язык класса,[wɒt ˈpeɪdʒ ɪz ɪt],page‿is‿it слитно.
+1013,repeat,/rɪˈpiːt/,повторить,"Can you repeat that, please?","Повторите, пожалуйста.",Unit 1: страны и язык класса,[kən jʊ rɪˈpiːʔ ðæʔ pliːz],[t] перед согласной может стать [ʔ].
+1014,spell,/spel/,произносить по буквам,How do you spell it?,Как это пишется?,Unit 1: страны и язык класса,[ˈhaʊ dʒə ˈspel ɪt],do you = [dʒə].
+1015,homework,/ˈhəʊmwɜːk/,домашнее задание,Do your homework.,Сделай домашнее задание.,Unit 1: страны и язык класса,[ˈduː jə ˈhəʊmwɜːk],your слабое: [jə].
+1016,wallet,/ˈwɒlɪt/,кошелёк,Where is my wallet?,Где мой кошелёк?,"Unit 2: вещи, прилагательные, чувства",[ˈweəz maɪ ˈwɒlɪt],Where is = Where’s.
+1017,umbrella,/ʌmˈbrelə/,зонт,Take an umbrella.,Возьми зонт.,"Unit 2: вещи, прилагательные, чувства",[ˈteɪk ən ʌmˈbrelə],take‿an‿umbrella слитно.
+1018,glasses,/ˈɡlɑːsɪz/,очки,I can’t find my glasses.,Не могу найти очки.,"Unit 2: вещи, прилагательные, чувства",[aɪ ˌkɑːm faɪm maɪ ˈɡlɑːsɪz],Ассимиляция перед [f] и [m].
+1019,keys,/kiːz/,ключи,These are my keys.,Это мои ключи.,"Unit 2: вещи, прилагательные, чувства",[ˈðiːz ə maɪ ˈkiːz],are слабое: [ə].
+1020,watch,/wɒtʃ/,часы (наручные),I like your watch.,Мне нравятся твои часы.,"Unit 2: вещи, прилагательные, чувства",[aɪ ˈlaɪk jə ˈwɒtʃ],your = [jə].
+1021,laptop,/ˈlæptɒp/,ноутбук,It’s a new laptop.,Это новый ноутбук.,"Unit 2: вещи, прилагательные, чувства",[ɪts ə ˌnjuː ˈlæptɒp],It’s‿a слитно.
+1022,yellow,/ˈjeləʊ/,жёлтый,The taxi is yellow.,Такси жёлтое.,"Unit 2: вещи, прилагательные, чувства",[ðə ˈtæksi ɪz ˈjeləʊ],the слабое: [ðə].
+1023,expensive,/ɪkˈspensɪv/,дорогой,It isn’t very expensive.,Это не очень дорого.,"Unit 2: вещи, прилагательные, чувства",[ɪt ˈɪzn̩ veri ɪkˈspensɪv],[t] в isn’t перед согласной выпадает.
+1024,cheap,/tʃiːp/,дешёвый,That’s really cheap.,Это очень дёшево.,"Unit 2: вещи, прилагательные, чувства",[ðæts ˈrɪəli ˈtʃiːp],That is = That’s.
+1025,beautiful,/ˈbjuːtɪfl/,красивый,What a beautiful day!,Какой прекрасный день!,"Unit 2: вещи, прилагательные, чувства",[ˌwɒt ə ˈbjuːtɪfl ˈdeɪ],what‿a слитно.
+1026,dirty,/ˈdɜːti/,грязный,My shoes are dirty.,Мои туфли грязные.,"Unit 2: вещи, прилагательные, чувства",[maɪ ˈʃuːz ə ˈdɜːti],are слабое: [ə].
+1027,hungry,/ˈhʌŋɡri/,голодный,Are you hungry?,Ты голоден?,"Unit 2: вещи, прилагательные, чувства",[ə jʊ ˈhʌŋɡri],Are you = [ə jʊ].
+1028,thirsty,/ˈθɜːsti/,хочу пить,I’m very thirsty.,Я очень хочу пить.,"Unit 2: вещи, прилагательные, чувства",[aɪm ˌveri ˈθɜːsti],I am = I’m.
+1029,tired,/ˈtaɪəd/,уставший,You look tired.,Ты выглядишь уставшим.,"Unit 2: вещи, прилагательные, чувства",[jʊ ˌlʊk ˈtaɪəd],«р» не звучит.
+1030,angry,/ˈæŋɡri/,сердитый,Don’t be angry.,Не сердись.,"Unit 2: вещи, прилагательные, чувства",[ˌdəʊm bi ˈæŋɡri],Ассимиляция: [nt] перед [b] даёт [m].
+1031,cook,/kʊk/,готовить,I cook dinner at home.,Я готовлю ужин дома.,Unit 3: действия и профессии,[aɪ ˈkʊk ˈdɪnər ət ˈhəʊm],dinner‿at: связующее [r].
+1032,watch TV,/ˌwɒtʃ tiːˈviː/,смотреть телевизор,We watch TV at night.,Мы смотрим телевизор вечером.,Unit 3: действия и профессии,[wi ˌwɒtʃ tiːˈviː ət ˈnaɪt],at слабое: [ət].
+1033,listen to music,/ˈlɪsn tə ˈmjuːzɪk/,слушать музыку,I listen to music in the car.,Я слушаю музыку в машине.,Unit 3: действия и профессии,[aɪ ˈlɪsn tə ˈmjuːzɪk ɪn ðə ˈkɑː],"to = [tə], t в listen не читается."
+1034,read,/riːd/,читать,Do you read the news?,Ты читаешь новости?,Unit 3: действия и профессии,[dʒə ˈriːd ðə ˈnjuːz],Do you = [dʒə].
+1035,wear,/weə/,носить (одежду),I never wear a hat.,Я никогда не ношу шапку.,Unit 3: действия и профессии,[aɪ ˌnevə ˈweər ə ˈhæt],Связующее [r]: wear‿a.
+1036,have breakfast,/hæv ˈbrekfəst/,завтракать,I have breakfast at eight.,Я завтракаю в восемь.,Unit 3: действия и профессии,[aɪ hæv ˈbrekfəst ət ˈeɪt],at слабое: [ət].
+1037,go shopping,/ˌɡəʊ ˈʃɒpɪŋ/,ходить за покупками,Let’s go shopping.,Пойдём за покупками.,Unit 3: действия и профессии,[les ˌɡəʊ ˈʃɒpɪŋ],[t] в let’s может выпадать.
+1038,teacher,/ˈtiːtʃə/,учитель,My mum is a teacher.,Моя мама учитель.,Unit 3: действия и профессии,[maɪ ˈmʌm ɪz ə ˈtiːtʃə],is‿a слитно.
+1039,doctor,/ˈdɒktə/,врач,I need a doctor.,Мне нужен врач.,Unit 3: действия и профессии,[aɪ ˈniːd ə ˈdɒktə],need‿a слитно.
+1040,nurse,/nɜːs/,"медсестра, медбрат",She works as a nurse.,Она работает медсестрой.,Unit 3: действия и профессии,[ʃi ˈwɜːks əz ə ˈnɜːs],as слабое: [əz].
+1041,waiter,/ˈweɪtə/,официант,Ask the waiter.,Спроси официанта.,Unit 3: действия и профессии,[ˈɑːsk ðə ˈweɪtə],the слабое: [ðə].
+1042,lawyer,/ˈlɔːjə/,юрист,He wants to be a lawyer.,Он хочет стать юристом.,Unit 3: действия и профессии,[hi ˈwɒnts tə bi ə ˈlɔːjə],to be слабые: [tə bi].
+1043,engineer,/ˌendʒɪˈnɪə/,инженер,Is your dad an engineer?,Твой папа инженер?,Unit 3: действия и профессии,[ɪz jə ˈdæd ən ˌendʒɪˈnɪə],dad‿an слитно.
+1044,shop assistant,/ˈʃɒp əˌsɪstənt/,продавец,I’m a shop assistant.,Я продавец.,Unit 3: действия и профессии,[aɪm ə ˈʃɒp əˌsɪstənt],shop‿assistant слитно.
+1045,police officer,/pəˈliːs ˌɒfɪsə/,полицейский,There’s a police officer outside.,На улице полицейский.,Unit 3: действия и профессии,[ðeəz ə pəˈliːs ˌɒfɪsər ˌaʊtˈsaɪd],Связующее [r]: officer‿outside.
