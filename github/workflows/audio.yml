@@ -1,0 +1,49 @@
+name: Озвучка
+on:
+  workflow_dispatch:
+  push:
+    paths: ['words.csv', '.github/workflows/audio.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install edge-tts==7.4.2
+      - run: |
+          cat > /tmp/tts.py <<'PY'
+          import csv, os, time
+          import edge_tts
+          # Слова, которые без контекста читаются неверно: что произнести вместо них
+          SAY = {'live': 'to live'}
+          os.makedirs('audio', exist_ok=True)
+          for row in csv.DictReader(open('words.csv', encoding='utf-8-sig')):
+              i = int(row['id'])
+              voice = 'en-GB-LibbyNeural'
+              word = SAY.get(row['word'], row['word'])
+              for suffix, text in (('w', word + '.'), ('p', row['phrase_en'])):
+                  for attempt in range(3):
+                      try:
+                          edge_tts.Communicate(text, voice, rate='-5%').save_sync(f'audio/{i}_{suffix}.mp3')
+                          break
+                      except Exception:
+                          if attempt == 2:
+                              raise
+                          time.sleep(5)
+          PY
+          python /tmp/tts.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add audio
+          git diff --cached --quiet && exit 0
+          git commit -m "Озвучка"
+          git push
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true
+        env:
+          GH_TOKEN: ${{ github.token }}
